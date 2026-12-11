@@ -22,7 +22,7 @@ HTML_PAGE = """
 <!DOCTYPE html>
 <html>
 <body>
-    <ul>
+    <ol>
         {% for row in rows %}
             <li>
                 <a href="{{ row[2] }}">{{ row[0] }}</a> ({{ row[4] }})
@@ -32,7 +32,7 @@ HTML_PAGE = """
                 </ul>
             </li>
         {% endfor %}
-    </ul>
+    </ol>
 </body>
 </html>
 """
