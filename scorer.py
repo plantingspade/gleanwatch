@@ -62,7 +62,7 @@ def load_clusterer(filename):
                 continue
 
             # Crash if duplicate article_id
-            elif int(row["article_id"]) in article_to_event or any(int(row["article_id"]) in articles for articles in cluster_to_articles.values()):
+            elif int(row["article_id"]) in article_to_cluster.keys() or any(int(row["article_id"]) in articles for articles in cluster_to_articles.values()):
                 raise ValueError(f"Article ID {row['article_id']} already exists in event dictionaries")
 
             # Skip articles not in hand-labelled articles
@@ -177,12 +177,27 @@ def b_cubed():
 
 # —————— EXPLANATION ——————
 
-# 
+# For each pair of hand-labelled articles:
+#    - are they in the same true event?
+#    - are they in the same cluster?
+#
+# A pair is:
+#    - True positive: same event, same cluster (correctly grouped)
+#    - False positive: different events, same cluster (wrongly merged)
+#    - False negative: same event, different clusters (missed)
+#    - True negatives aren't used here
+#
+# Precision:
+# Of the pairs the clusterer grouped together, what fraction are truly
+# the same event?
+#
+# Recall:
+# Of the pairs that are truly the same event, what fraction did the
+# clusterer group together?
 
 def pairwise():
     article_ids = []
     true_positives = 0
-    true_negatives = 0
     false_positives = 0
     false_negatives = 0
     for article_id in article_to_event:
@@ -203,15 +218,86 @@ def pairwise():
             else:
                 if cluster_id == other_cluster_id:
                     false_positives += 1
-                else:
-                    true_negatives += 1
-
-    precision = true_positives / (true_positives + false_positives)
-    recall = true_positives / (true_positives + false_negatives)
+    try:
+        precision = true_positives / (true_positives + false_positives)
+        recall = true_positives / (true_positives + false_negatives)
+    except ZeroDivisionError:
+        precision = 0
+        recall = 0
 
     print("Pairwise Scores:")
     print(f"Precision: {precision}, Recall: {recall}")
     
+
+# —————— PER-EVENT ——————
+
+# —————— EXPLANATION ——————
+
+# This is a diagnostic metric. It shows which specific events the clusterer
+# breaks apart.
+#
+# For each event with at least 2 articles ("No event" articles and
+# single-article events have no pairs, so they are skipped):
+#    - total pairs = n * (n - 1) / 2, where n is the number of articles in the event
+#    - pairs together = for each cluster holding k of the event's articles,
+#      k * (k - 1) / 2, added up across clusters
+#
+# Recall:
+# = pairs together / total pairs (0 to 1)
+#    - 1.0: the whole event ended up in one cluster
+#    - 0.0: every article in the event was in a different cluster
+#
+# Note: this ignores precision. One giant cluster scores 1.0 for every event,
+# so read it alongside B-cubed and pairwise precision.
+
+def per_event():
+    true_positives = 0
+    false_negatives = 0
+
+    with open('per_event.csv', 'w') as file:
+        writer = csv.writer(file)
+        # headers
+        writer.writerow(["event_id", "article count", "recall"])
+
+        for event_id, article_ids in event_to_articles.items():
+            cluster_counts = {}  # key: cluster_id, value: how many of this event's articles are in it
+
+            numerator = 0
+            denominator = 0
+
+            if isinstance(event_to_articles[event_id], (list, tuple, set)) and len(event_to_articles[event_id]) > 1:
+                n = len(event_to_articles[event_id])
+                denominator = n * (n - 1) / 2
+
+                for article_id in article_ids:
+                    cluster_id = article_to_cluster[article_id]
+
+                    if cluster_id in cluster_counts:
+                        cluster_counts[cluster_id] += 1
+                    else:
+                        cluster_counts[cluster_id] = 1
+
+                for cluster_id, count in cluster_counts.items():
+                    numerator += count * (count - 1) / 2
+
+                recall = numerator / denominator
+                writer.writerow([event_id, len(article_ids), recall])
+
+    # Sort CSV by recall in ascending order
+    with open('per_event.csv', 'r') as file:
+        reader = csv.reader(file)
+        header = next(reader)
+
+        sorted_rows = sorted(reader, key=lambda row: float(row[2]))
+
+    with open('per_event.csv', 'w') as file:
+        writer = csv.writer(file)
+        writer.writerow(header)
+        writer.writerows(sorted_rows)
+
+    print("Per-Event Scores:")
+    print("See per_event.csv for scores")
+
 
 # —————— DICTIONARIES ——————
 
@@ -230,11 +316,12 @@ conn = sqlite3.connect('frozen_rss.db')
 cursor = conn.cursor()
 
 load_articles('hand_labelled_articles.csv')
-load_clusterer('fake_clusterer_awkward.csv')
+load_clusterer('fake_clusterer_full.csv')
 add_singletons_to_clusters()
 output_mistakes()
 b_cubed()
 pairwise()
+per_event()
 
 # —————— CLOSE SQLITE3 CONNECTION ——————
 conn.close()
