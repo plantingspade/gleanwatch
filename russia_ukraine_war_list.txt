@@ -1,0 +1,349 @@
+# Default labels: GPE, LOC, ORG
+# Custom labels:  MIL_UNIT, WEAPON, TACTIC, POLITICAL_TERM
+
+[GPE]
+
+# Countries
+Ukraine
+Russia
+Belarus
+United States
+United Kingdom
+France
+Germany
+Poland
+Estonia
+Latvia
+Lithuania
+Finland
+Sweden
+Denmark
+Norway
+Netherlands
+Belgium
+Czechia
+Italy
+Canada
+Japan
+South Korea
+Australia
+Iran
+North Korea
+China
+India
+Turkey
+Hungary
+Slovakia
+Romania
+Moldova
+Georgia
+Kazakhstan
+Armenia
+Saudi Arabia
+United Arab Emirates
+Qatar
+Switzerland
+Vatican
+New Zealand
+
+# Cities: Ukraine
+Kyiv
+Kharkiv
+Odesa
+Dnipro
+Zaporizhzhia
+Lviv
+Mykolaiv
+Kryvyi Rih
+Poltava
+Cherkasy
+Sumy
+Chernihiv
+Kherson
+Mariupol
+Melitopol
+Berdiansk
+Enerhodar
+Bucha
+Irpin
+Hostomel
+Izium
+Sievierodonetsk
+Lysychansk
+Bakhmut
+Avdiivka
+Vuhledar
+Toretsk
+Chasiv Yar
+Kurakhove
+Pokrovsk
+Myrnohrad
+Kostiantynivka
+Kramatorsk
+Sloviansk
+Siversk
+Lyman
+Kupiansk
+Vovchansk
+Donetsk
+Luhansk
+
+# Cities: Russia and Crimea
+Moscow
+St Petersburg
+Belgorod
+Bryansk
+Voronezh
+Rostov-on-Don
+Taganrog
+Novorossiysk
+Engels
+Ust-Luga
+Kursk
+Sudzha
+Sevastopol
+Kerch
+Simferopol
+
+# Cities and places: diplomacy and other
+Istanbul
+Geneva
+Riyadh
+Jeddah
+Brussels
+Ramstein
+Minsk
+Anchorage
+Kaliningrad
+Transnistria
+
+# Administrative regions
+Donetsk Oblast
+Luhansk Oblast
+Zaporizhzhia Oblast
+Kherson Oblast
+Kursk Oblast
+
+
+[LOC]
+
+# Regions and geographic features
+Donbas
+Crimea
+Black Sea
+Sea of Azov
+Dnipro River
+Kerch Strait
+Suwalki Gap
+Snake Island
+
+
+[ORG]
+
+# International and multilateral bodies
+NATO
+European Union
+United Nations
+UN Security Council
+UN General Assembly
+IAEA
+OSCE
+ICC
+ICJ
+ICRC
+OHCHR
+G7
+Ukraine Defense Contact Group
+Coalition of the Willing
+CSTO
+Union State
+PURL
+
+# Occupation authorities
+Donetsk People's Republic
+DPR
+Luhansk People's Republic
+LPR
+
+# Energy and finance
+Naftogaz
+Energoatom
+Gazprom
+Rosneft
+Lukoil
+Rosatom
+SWIFT
+
+# Defence and technology companies
+Baykar
+Rheinmetall
+Lockheed Martin
+Raytheon
+Starlink
+SpaceX
+
+# Monitoring, research and media
+Institute for the Study of War
+ISW
+Oryx
+DeepState
+Bellingcat
+Kyiv Independent
+
+
+[MIL_UNIT]
+
+# Ukrainian forces and agencies
+Armed Forces of Ukraine
+General Staff of Ukraine
+Territorial Defence Forces
+National Guard of Ukraine
+Azov Brigade
+Unmanned Systems Forces
+International Legion
+SBU
+HUR
+
+# Russian forces and agencies
+Russian Armed Forces
+Rosgvardia
+FSB
+GRU
+Wagner Group
+Africa Corps
+Akhmat
+
+
+[WEAPON]
+
+# Russian
+Shahed
+Geran-2
+Lancet
+Iskander
+Kinzhal
+Kalibr
+Oreshnik
+Zircon
+Kh-101
+KAB
+FAB
+S-300
+S-400
+Grad
+Su-34
+Su-57
+Tu-95
+Tu-22M3
+T-90
+T-72
+
+# Ukrainian and Western-supplied
+HIMARS
+ATACMS
+Storm Shadow
+SCALP
+Taurus
+Patriot
+NASAMS
+IRIS-T
+SAMP/T
+Leopard 2
+Abrams
+Challenger 2
+Bradley
+Stryker
+M777
+Caesar
+PzH 2000
+Javelin
+NLAW
+F-16
+Mirage 2000
+Gripen
+Bayraktar TB2
+Neptune
+Flamingo
+Lyutyi
+Sapsan
+Cluster munitions
+DPICM
+
+
+[TACTIC]
+
+# Drones and unmanned systems
+FPV drone
+Fibre-optic drone
+Interceptor drone
+Loitering munition
+USV
+unmanned surface vessel
+Glide bomb
+
+# Electronic warfare and counter-drone
+Electronic warfare
+EW
+GPS jamming
+GPS spoofing
+Counter-UAS
+Drone wall
+
+# Battlefield concepts
+Kill zone
+Attrition warfare
+Infiltration tactics
+Counteroffensive
+Salient
+Contact line
+Front line
+Air defence
+Air superiority
+Combined arms
+Artillery duel
+Trench warfare
+Strategic strikes
+
+# Named operations
+Operation Spiderweb
+Kursk incursion
+
+
+[POLITICAL_TERM]
+
+# Conflict framing
+Special military operation
+SMO
+Full-scale invasion
+Annexation
+sham referendum
+Hybrid warfare
+War crimes
+
+# Agreements and diplomacy
+Minsk agreements
+Budapest Memorandum
+Security guarantees
+Ceasefire
+Armistice
+Frozen conflict
+Demilitarised zone
+Buffer zone
+Prisoner exchange
+
+# Escalation and law
+Article 5
+Article 51
+Red lines
+Escalation
+Nuclear doctrine
+
+# Mobilisation
+Mobilisation
+Partial mobilisation
+
+# Sanctions and economic measures
+Sanctions
+Oil price cap
+Frozen assets
+Shadow fleet
